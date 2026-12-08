@@ -223,6 +223,7 @@ Evaporator: **3.731 bar**. Condenser: **13.023 bar**. Pressure ratio: **3.49**. 
 The work is in Part C above, and the results are in the comparison table below.
 
 ### 4.
+
 | Quantity | R-134a | R-1234yf | Change |
 |---|---|---|---|
 | Evaporator pressure (bar) | 3.626 | 3.731 | +2.9% |
@@ -235,6 +236,8 @@ The work is in Part C above, and the results are in the comparison table below.
 | Cooling COP | 3.63 | 3.29 | **−9.4%** |
 | Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% |
 | Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | **+14.6%** |
+
+\*The two refrigerants' tables use different zero points for enthalpy, so only differences in h can be compared.
 
 \*The two refrigerants' tables use different zero points for enthalpy, so only differences in h can be compared.
 
