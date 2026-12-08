@@ -296,3 +296,266 @@ The main cost is efficiency, since the system needs 10.6% more compressor power 
 - R-134a baseline and design requirements: MAE 2210 Automobile Air-Conditioning System project handout.
 - R-1234yf properties: supplied MAE 2210 R-1234yf property tables (saturation data from the 2025 ASHRAE Handbook—Fundamentals, superheated data from Chemours Opteon YF).
 - Saturation dome in the diagram: plotted with [CoolProp](http://www.coolprop.org/).
+
+---
+layout: project
+title: "Automobile Air-Conditioning System"
+description: "Converting a car AC system from R-134a to R-1234yf"
+technologies: [Thermodynamics, Design]
+image: /assets/images/automobile_ac_system_diagram.jpg
+---
+
+## Assumptions
+
+- Steady-state operation, so the mass flow rate is the same through every component.
+- No pressure losses in the evaporator, condenser, or lines, so P₁ = P₄ and P₂ = P₃.
+- Saturated vapor leaves the evaporator (state 1) and saturated liquid leaves the condenser (state 3).
+- The expansion valve is isenthalpic, so h₄ = h₃.
+- The compressor is adiabatic with an isentropic efficiency of 0.75.
+- Kinetic and potential energy changes are negligible.
+- Compressor speed and volumetric efficiency are the same for both refrigerants (used for the displacement comparison).
+- The 13 bar superheated table is close enough to the actual condenser pressure of 13.023 bar (only used to find T₂).
+
+## 4. Student assignment: redesign using R-1234yf
+
+Values from the R-1234yf saturated-temperature table (f = saturated liquid, g = saturated vapor):
+
+| T (°C) | P (bar) | v_g (m³/kg) | h_f (kJ/kg) | h_g (kJ/kg) | s_f (kJ/kg·K) | s_g (kJ/kg·K) |
+|---|---|---|---|---|---|---|
+| 5 | 3.731 | 0.048235 | 206.51 | 366.52 | 1.0234 | 1.5987 |
+| 50 | 13.023 | 0.01318 | 269.85 | 391.98 | 1.2312 | 1.6092 |
+
+Both temperatures are listed in the table, so these values didn't need interpolation.
+
+### Part A: Determine the R-1234yf operating pressures
+
+#### 1. From the R-1234yf saturated-temperature table, determine the evaporator pressure at 5 °C.
+
+The refrigerant is saturated in the evaporator, so the temperature sets the pressure:
+
+- P₁ = P₄ = Psat(5 °C) = **3.731 bar absolute**
+
+#### 2. Determine the condenser pressure at 50 °C.
+
+- P₂ = P₃ = Psat(50 °C) = **13.023 bar absolute**
+
+#### 3. Calculate the compressor pressure ratio. Compare it with the R-134a pressure ratio.
+
+- rₚ = P₂ / P₁
+- rₚ = 13.023 bar / 3.731 bar = **3.49**
+
+Compared with R-134a (rₚ = 3.64):
+
+- (3.49 − 3.64) / 3.64 × 100% = **−4.1%**
+
+### Part B: Determine the four thermodynamic states
+
+#### 1. State 1: Determine h₁, s₁, and v₁ for saturated R-1234yf vapor at 5 °C.
+
+Saturated vapor, so I used the g values at 5 °C:
+
+- h₁ = h_g = **366.52 kJ/kg**
+- s₁ = s_g = **1.5987 kJ/(kg·K)**
+- v₁ = v_g = **0.048235 m³/kg**
+
+#### 2. State 3: Determine h₃ for saturated R-1234yf liquid at 50 °C.
+
+Saturated liquid, so I used the f value at 50 °C:
+
+- h₃ = h_f = **269.85 kJ/kg**
+
+#### 3. State 4: Apply the isenthalpic expansion-valve relation, h₄ = h₃. Determine the quality x₄ at the evaporator pressure.
+
+- h₄ = h₃ = **269.85 kJ/kg**
+
+This is between h_f and h_g at 5 °C, so state 4 is a two-phase mixture:
+
+- x₄ = (h₄ − h_f) / (h_g − h_f)
+- x₄ = (269.85 − 206.51) / (366.52 − 206.51)
+- x₄ = 63.34 / 160.01 = **0.396**
+
+#### 4. State 2s: At the condenser pressure, use s₂ₛ = s₁ to determine the isentropic compressor discharge enthalpy h₂ₛ. Check whether this state is in the superheated region or inside the saturation dome.
+
+First I checked the phase at 13.023 bar:
+
+- s₂ₛ = s₁ = 1.5987 kJ/(kg·K)
+- s_f = 1.2312 and s_g = 1.6092 kJ/(kg·K) at 50 °C
+
+Since s_f < s₂ₛ < s_g, state 2s is **inside the saturation dome**. I interpolated between saturated liquid and vapor instead of using the superheated table:
+
+- x₂ₛ = (s₂ₛ − s_f) / (s_g − s_f)
+- x₂ₛ = (1.5987 − 1.2312) / (1.6092 − 1.2312)
+- x₂ₛ = 0.3675 / 0.3780 = **0.9722**
+
+Then I used the quality to find the enthalpy:
+
+- h₂ₛ = h_f + x₂ₛ (h_g − h_f)
+- h₂ₛ = 269.85 + 0.9722 (391.98 − 269.85) = 388.587 ≈ **388.59 kJ/kg**
+
+#### 5. State 2: Use the specified compressor isentropic efficiency of 0.75 to determine the actual discharge enthalpy h₂.
+
+- η꜀ = (h₂ₛ − h₁) / (h₂ − h₁)
+- h₂ = h₁ + (h₂ₛ − h₁) / η꜀
+- h₂ = 366.52 + (388.587 − 366.52) / 0.75
+- h₂ = 366.52 + 29.42 = **395.94 kJ/kg**
+
+Since h₂ is greater than h_g = 391.98 kJ/kg at 13.023 bar, the actual outlet is **superheated**. To find its temperature, I interpolated in the 13 bar superheated table:
+
+| T (°C) | h (kJ/kg) |
+|---|---|
+| 50 | 392.0 |
+| **T₂** | **395.94** |
+| 55 | 398.3 |
+
+- T₂ = 50 + (55 − 50) (395.94 − 392.0) / (398.3 − 392.0)
+- T₂ = 50 + 5 (3.94 / 6.3) = **53.1 °C**
+
+### Part C: Calculate R-1234yf system performance
+
+#### 1. Refrigeration effect
+
+- qₑ = h₁ − h₄
+- qₑ = 366.52 − 269.85 = **96.67 kJ/kg**
+
+#### 2. Required refrigerant mass flow rate
+
+- ṁ = Q̇ₑ / qₑ
+- ṁ = 6.50 kW / 96.67 kJ/kg = **0.06724 kg/s**
+
+#### 3. Compressor power
+
+- Ẇ꜀ = ṁ (h₂ − h₁)
+- Ẇ꜀ = 0.06724 kg/s × (395.94 − 366.52) kJ/kg
+- Ẇ꜀ = 0.06724 × 29.42 = 1.978 kW ≈ **1.98 kW**
+
+#### 4. Cooling COP
+
+- COP = Q̇ₑ / Ẇ꜀
+- COP = 6.50 kW / 1.978 kW = **3.29**
+
+#### 5. Condenser heat-rejection rate
+
+- Q̇꜀ = Q̇ₑ + Ẇ꜀
+- Q̇꜀ = 6.50 + 1.98 = **8.48 kW**
+
+#### 6. Compressor inlet volumetric flow rate
+
+- V̇₁ = ṁ v₁
+- V̇₁ = 0.06724 kg/s × 0.048235 m³/kg = 0.003243 m³/s
+- V̇₁ = 0.003243 m³/s × 3600 s/h = **11.68 m³/h**
+
+### Part D: Evaluate the conversion
+
+Every percent change is (R-1234yf − R-134a) / R-134a × 100%.
+
+#### 1. How much does the required refrigerant mass flow rate change (in percent)?
+
+- (0.06724 − 0.05031) / 0.05031 × 100% = **+33.7%**
+
+Each kilogram of R-1234yf absorbs about 25% less heat (96.67 vs. 129.20 kJ/kg), so more of it has to circulate.
+
+#### 2. How much does the compressor inlet volumetric flow rate change (in percent)?
+
+- (11.68 − 10.19) / 10.19 × 100% = **+14.6%**
+
+This is less than the mass flow increase because R-1234yf vapor is denser (v₁ = 0.048235 vs. 0.05625 m³/kg).
+
+#### 3. If compressor speed and volumetric efficiency remain unchanged, what change in compressor displacement would be required to maintain the same cooling capacity?
+
+Since V̇₁ = ηᵥ V_d N, and ηᵥ and N are the same for both refrigerants, they cancel:
+
+- V_d (R-1234yf) / V_d (R-134a) = V̇₁ (R-1234yf) / V̇₁ (R-134a)
+- V_d (R-1234yf) / V_d (R-134a) = 11.68 / 10.19 = **1.146**
+
+The compressor needs **14.6% more displacement**.
+
+#### 4. How does compressor power change?
+
+- (1.98 − 1.79) / 1.79 × 100% = **+10.6%**
+
+Each kilogram takes less work to compress (29.42 vs. 35.56 kJ/kg), but the higher mass flow outweighs that.
+
+#### 5. How does the cooling COP change?
+
+- (3.29 − 3.63) / 3.63 × 100% = **−9.4%**
+
+The cooling is the same, but the compressor uses more power.
+
+#### 6. How does the condenser heat-rejection requirement change?
+
+- (8.48 − 8.29) / 8.29 × 100% = **+2.3%**
+
+The extra 0.19 kW is the added compressor power.
+
+#### 7. Which operating pressures change, and by how much?
+
+Both change slightly:
+
+- Evaporator: 3.731 − 3.626 = +0.105 bar, and 0.105 / 3.626 × 100% = **+2.9%**
+- Condenser: 13.023 − 13.189 = −0.166 bar, and −0.166 / 13.189 × 100% = **−1.3%**
+
+#### 8. Based on your calculations, explain why changing refrigerant may require changes to the compressor and expansion valve even when the cooling capacity and evaporator temperature are unchanged.
+
+Keeping the same cooling capacity and temperatures doesn't keep the same flow. The flow depends on each refrigerant's properties.
+
+**Compressor:** It moves a fixed volume per revolution. With the original compressor, the R-1234yf system would only produce:
+
+- 6.50 kW / 1.146 = **5.67 kW**
+
+That falls short of 6.50 kW, so it needs more displacement or a higher speed.
+
+**Expansion valve:** It has to pass 33.7% more mass, but the pressure drop pushing it through is slightly smaller:
+
+- R-134a: 13.189 − 3.626 = 9.56 bar
+- R-1234yf: 13.023 − 3.731 = 9.29 bar
+
+The original valve would be too restrictive, so it needs a larger opening.
+
+## 5. Required submission
+
+### 1. The R-1234yf pressure calculations
+
+Evaporator: **3.731 bar**. Condenser: **13.023 bar**. Pressure ratio: **3.49**. The work is in Section 4, Part A.
+
+### 2. A complete R-1234yf state table
+
+| State | Description | P (bar) | T (°C) | h (kJ/kg) | Other properties |
+|---|---|---|---|---|---|
+| 1 | Saturated vapor, compressor inlet | 3.731 | 5 | 366.52 | s = 1.5987 kJ/(kg·K), v = 0.048235 m³/kg |
+| 2s | Two-phase, ideal compressor outlet | 13.023 | 50 | 388.59 | s = 1.5987 kJ/(kg·K), x = 0.972 |
+| 2 | Superheated vapor, actual compressor outlet | 13.023 | 53.1 | 395.94 | |
+| 3 | Saturated liquid, condenser outlet | 13.023 | 50 | 269.85 | |
+| 4 | Two-phase, valve outlet | 3.731 | 5 | 269.85 | x = 0.396 |
+
+![R-1234yf pressure-enthalpy diagram]({{ "/assets/images/r1234yf-ph-diagram.png" | relative_url }}){: style="width: 100%; max-width: 700px"}
+
+### 3. The R-1234yf mass-flow, compressor-power, COP, condenser-heat-rejection, and compressor-inlet-volume-flow calculations
+
+The work is in Section 4, Part C, and the results are in the comparison table below.
+
+### 4. A comparison table containing all R-134a and R-1234yf performance quantities
+
+| Quantity | R-134a | R-1234yf | Change |
+|---|---|---|---|
+| Evaporator pressure (bar) | 3.626 | 3.731 | +2.9% |
+| Condenser pressure (bar) | 13.189 | 13.023 | −1.3% |
+| Pressure ratio | 3.64 | 3.49 | −4.1% |
+| Refrigeration effect (kJ/kg) | 129.20 | 96.67 | −25.2% |
+| Mass flow rate (kg/s) | 0.05031 | 0.06724 | **+33.7%** |
+| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.94 | not comparable* |
+| Compressor power (kW) | 1.79 | 1.98 | **+10.6%** |
+| Cooling COP | 3.63 | 3.29 | **−9.4%** |
+| Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% |
+| Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | **+14.6%** |
+
+\*The two refrigerants' tables use different zero points for enthalpy, so only differences in h can be compared.
+
+### 5. A brief engineering discussion of the changes required to convert the system
+
+Converting to R-1234yf isn't a drop-in swap, even though the pressures are almost the same. To keep 6.50 kW of cooling, I would change:
+
+- **Compressor:** increase displacement by 14.6%
+- **Expansion valve:** resize it for 33.7% more mass flow
+- **Condenser:** check that it can reject 2.3% more heat, which is probably within its existing margin
+
+The main cost is efficiency, since the system needs 10.6% more compressor power for the same cooling. This is a simplified comparison: a real system would also have pressure losses, superheat, subcooling, and a condenser temperature that changes with airflow and outside temperature.
