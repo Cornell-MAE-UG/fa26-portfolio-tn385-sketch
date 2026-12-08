@@ -203,8 +203,6 @@ Evaporator: **3.731 bar**. Condenser: **13.023 bar**. Pressure ratio: **3.49**. 
 | 3 | Saturated liquid, condenser outlet | 13.023 | 50 | 269.85 | |
 | 4 | Two-phase, valve outlet | 3.731 | 5 | 269.85 | x = 0.396 |
 
-![R-1234yf pressure-enthalpy diagram]({{ "/assets/images/r1234yf-ph-diagram.png" | relative_url }}){: style="width: 100%; max-width: 700px"}
-
 ### 3.
 
 The work is in Part C above, and the results are in the comparison table below.
