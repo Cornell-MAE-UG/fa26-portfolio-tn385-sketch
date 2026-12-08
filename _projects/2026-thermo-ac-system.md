@@ -230,14 +230,13 @@ The work is in Part C above, and the results are in the comparison table below.
 | Condenser pressure (bar) | 13.189 | 13.023 | −1.3% |
 | Pressure ratio | 3.64 | 3.49 | −4.1% |
 | Refrigeration effect (kJ/kg) | 129.20 | 96.67 | −25.2% |
-| Mass flow rate (kg/s) | 0.05031 | 0.06724 | **+33.7%** |
-| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.94 | not comparable* |
-| Compressor power (kW) | 1.79 | 1.98 | **+10.6%** |
-| Cooling COP | 3.63 | 3.29 | **−9.4%** |
+| Mass flow rate (kg/s) | 0.05031 | 0.06724 | +33.7% |
+| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.94 | not comparable |
+| Compressor power (kW) | 1.79 | 1.98 | +10.6% |
+| Cooling COP | 3.63 | 3.29 | −9.4% |
 | Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% |
-| Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | **+14.6%** |
+| Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6% |
 
-\*The two refrigerants' tables use different zero points for enthalpy, so only differences in h can be compared.
 
 ### 5.
 
