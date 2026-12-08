@@ -239,8 +239,6 @@ The work is in Part C above, and the results are in the comparison table below.
 
 \*The two refrigerants' tables use different zero points for enthalpy, so only differences in h can be compared.
 
-\*The two refrigerants' tables use different zero points for enthalpy, so only differences in h can be compared.
-
 ### 5.
 
 Converting to R-1234yf is a lot of work even though the pressures are almost the same. To keep 6.50 kW of cooling, I would change the **Compressor** and increase displacement by 14.6%, the **Expansion valve** and resize it for 33.7% more mass flow, and the **Condenser** too so that I can check that it can reject 2.3% more heat.
