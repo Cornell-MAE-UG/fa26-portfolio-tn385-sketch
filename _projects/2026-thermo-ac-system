@@ -1,7 +1,7 @@
 ---
 layout: project
-title: Analysis of Functions
-description: Class project with Graphs
+title: Automobile Air-Conditioning System
+description: R-134a Baseline and Conversion to R-1234yf
 technologies: [MATLAB, python]
 image: /assets/images/function-graph.png
 ---
