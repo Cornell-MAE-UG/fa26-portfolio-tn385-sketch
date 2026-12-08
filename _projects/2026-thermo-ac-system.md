@@ -186,20 +186,7 @@ Both change slightly:
 
 #### 8.
 
-Keeping the same cooling capacity and temperatures doesn't keep the same flow. The flow depends on each refrigerant's properties.
-
-**Compressor:** It moves a fixed volume per revolution. With the original compressor, the R-1234yf system would only produce:
-
-- 6.50 kW / 1.146 = **5.67 kW**
-
-That falls short of 6.50 kW, so it needs more displacement or a higher speed.
-
-**Expansion valve:** It has to pass 33.7% more mass, but the pressure drop pushing it through is slightly smaller:
-
-- R-134a: 13.189 − 3.626 = 9.56 bar
-- R-1234yf: 13.023 − 3.731 = 9.29 bar
-
-The original valve would be too restrictive, so it needs a larger opening.
+Even though the cooling and the temperatures stay the same, the amount of refrigerant you have to move doesn't. R-1234yf absorbs less heat per kilogram, so you need a lot more of it flowing to do the same job, and the original parts weren't sized for that. Take the compressor. It moves the same volume every time it spins, no matter which refrigerant is in it. If you just swapped in R-1234yf and left everything else alone, you'd only get about 6.50 / 1.146 = 5.67 kW of cooling instead of 6.50 kW. To make up the difference, you'd need either a bigger compressor or one that spins faster. The expansion valve has a similar problem. It now has to let through 33.7% more mass, but there's actually a little less pressure pushing it through (13.023 − 3.731 = 9.29 bar, compared to 13.189 − 3.626 = 9.56 bar for R-134a). The original valve would basically be a bottleneck, so it needs a bigger opening.
 
 ## 5.
 
