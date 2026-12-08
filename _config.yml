@@ -10,10 +10,10 @@
 locale                   : "en-US"
 title                    : Tanay Naik
 title_separator          : "-"
-subtitle                 : # site tagline that appears below site title in masthead
+subtitle                 : "The portfolio for Tanay Naik's MAE coursework (currently contains sp26 statics and fa26 thermo)" # site tagline that appears below site title in masthead
 name                     : Tanay Naik
 description              : Tanay Naik - Projects and CV 
-baseurl                  : "/sp26-portfolio-tn385-sketch/" # Set this to your repo name 
+baseurl                  : "/fa26-portfolio-tn385-sketch/" # Set this to your repo name 
 
 # Theme and Style
 theme: jekyll-theme-minimal
