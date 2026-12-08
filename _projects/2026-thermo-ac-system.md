@@ -241,6 +241,6 @@ The work is in Part C above, and the results are in the comparison table below.
 
 ### 5.
 
-Converting to R-1234yf is a lot of work even though the pressures are almost the same. To keep 6.50 kW of cooling, I would change the **Compressor** and increase displacement by 14.6%, the **Expansion valve** and resize it for 33.7% more mass flow, and the **Condenser** too so that I can check that it can reject 2.3% more heat.
+Converting to R-1234yf is a lot of work even though the pressures are almost the same. To keep 6.50 kW of cooling, I would change the compressor and increase displacement by 14.6%, the expansion valve and resize it for 33.7% more mass flow, and the condenser too so that I can check that it can reject 2.3% more heat.
 
 The main cost is efficiency, since the system needs 10.6% more compressor power for the same cooling. This has a lot of assumptions though, because a real system would also have pressure losses, superheat, subcooling, and a condenser temperature that changes with airflow and outside temperature.
