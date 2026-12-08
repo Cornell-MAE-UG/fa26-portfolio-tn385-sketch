@@ -204,7 +204,7 @@ The original valve would be too restrictive, so it needs a larger opening.
 ## 5.
 
 ### 1.
-Evaporator: **3.731 bar**. Condenser: **13.023 bar**. Pressure ratio: **3.49**. The work is in Section 4, Part A.
+Evaporator: **3.731 bar**. Condenser: **13.023 bar**. Pressure ratio: **3.49**. The work is in Part A above.
 
 ### 2.
 
@@ -220,7 +220,7 @@ Evaporator: **3.731 bar**. Condenser: **13.023 bar**. Pressure ratio: **3.49**. 
 
 ### 3.
 
-The work is in Section 4, Part C, and the results are in the comparison table below.
+The work is in Part C above, and the results are in the comparison table below.
 
 ### 4.
 | Quantity | R-134a | R-1234yf | Change |
