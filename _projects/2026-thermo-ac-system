@@ -3,7 +3,7 @@ layout: project
 title: Automobile Air-Conditioning System
 description: R-134a Baseline and Conversion to R-1234yf
 technologies: [MATLAB, python]
-image: /assets/images/function-graph.png
+image: assets/images/automobile_ac_system_diagram.jpg
 ---
 
 
