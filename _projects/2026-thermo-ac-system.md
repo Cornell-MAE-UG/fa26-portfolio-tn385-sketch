@@ -30,14 +30,14 @@ The refrigerant is saturated in the evaporator, so we use the temperature and do
 
 #### 2.
 
-- P<sub>2<sub> = P<sub>3<sub> = Psat(50 °C) = **13.023 bar absolute**
+- P<sub>2 = P<sub>3 = Psat(50 °C) = **13.023 bar absolute**
 
 #### 3.
 
-- r<sub>p<sub> = P<sub>2<sub> / P<sub>1<sub>
-- r<sub>p<sub> = 13.023 bar / 3.731 bar = **3.49**
+- r<sub>p = P<sub>2 / P<sub>1
+- r<sub>p = 13.023 bar / 3.731 bar = **3.49**
 
-Compared with R-134a (r<sub>p<sub> = 3.64):
+Compared with R-134a (r<sub>p = 3.64):
 
 - (3.49 − 3.64) / 3.64 × 100% = **−4.1%**
 
@@ -47,45 +47,45 @@ Compared with R-134a (r<sub>p<sub> = 3.64):
 
 Saturated vapor, so I used the g values at 5 °C:
 
-- h<sub>1<sub> = h_g = **366.52 kJ/kg**
-- s<sub>1<sub> = s_g = **1.5987 kJ/(kg·K)**
-- v<sub>1<sub> = v_g = **0.048235 m³/kg**
+- h<sub>1 = h_g = **366.52 kJ/kg**
+- s<sub>1 = s_g = **1.5987 kJ/(kg·K)**
+- v<sub>1 = v_g = **0.048235 m³/kg**
 
 #### 2. State 3
 
 Saturated liquid, so I used the f value at 50 °C:
 
-- h<sub>3<sub> = h_f = **269.85 kJ/kg**
+- h<sub>3 = h_f = **269.85 kJ/kg**
 
 #### 3. State 4
-- h<sub>4<sub> = h<sub>3<sub> = **269.85 kJ/kg**
+- h<sub>4 = h<sub>3 = **269.85 kJ/kg**
 
 This is between h_f and h_g at 5 °C, so state 4 is a two-phase mixture:
 
-- x<sub>4<sub> = (h<sub>4<sub> − h_f) / (h_g − h_f)
-- x<sub>4<sub> = (269.85 − 206.51) / (366.52 − 206.51)
-- x<sub>4<sub> = 63.34 / 160.01 = **0.396**
+- x<sub>4 = (h<sub>4 − h_f) / (h_g − h_f)
+- x<sub>4 = (269.85 − 206.51) / (366.52 − 206.51)
+- x<sub>4 = 63.34 / 160.01 = **0.396**
 
 #### 4. State 2s
 
 First I checked the phase at 13.023 bar:
 
-- s<sub>2s<sub> = s<sub>1<sub> = 1.5987 kJ/(kg·K)
+- s<sub>2s = s<sub>1 = 1.5987 kJ/(kg·K)
 - s_f = 1.2312 and s_g = 1.6092 kJ/(kg·K) at 50 °C
 
-Since s_f < s<sub>2s<sub> < s_g, state 2s is **inside the saturation dome**. I interpolated between saturated liquid and vapor instead of using the superheated table:
+Since s_f < s<sub>2s < s_g, state 2s is inside the saturation dome. I interpolated between saturated liquid and vapor instead of using the superheated table:
 
-- x<sub>2s<sub> = (s<sub>2s<sub> − s_f) / (s_g − s_f)
-- x<sub>2s<sub> = (1.5987 − 1.2312) / (1.6092 − 1.2312)
-- x<sub>2s<sub> = 0.3675 / 0.3780 = **0.9722**
+- x<sub>2s = (s<sub>2s<sub> − s_f) / (s_g − s_f)
+- x<sub>2s = (1.5987 − 1.2312) / (1.6092 − 1.2312)
+- x<sub>2s = 0.3675 / 0.3780 = **0.9722**
 
 Then I used the quality to find the enthalpy:
 
-- h<sub>2s<sub> = h_f + x<sub>2s<sub> (h_g − h_f)
-- h<sub>2s<sub> = 269.85 + 0.9722 (391.98 − 269.85) = 388.587 ≈ **388.59 kJ/kg**
+- h<sub>2s = h_f + x<sub>2s (h_g − h_f)
+- h<sub>2s = 269.85 + 0.9722 (391.98 − 269.85) = 388.587 ≈ **388.59 kJ/kg**
 
 #### 5. State 2
-- η<sub>c<sub> = (h₂ₛ − h₁) / (h₂ − h₁)
+- η<sub>c = (h₂ₛ − h₁) / (h₂ − h₁)
 - h₂ = h₁ + (h₂ₛ − h₁) / η꜀
 - h₂ = 366.52 + (388.587 − 366.52) / 0.75
 - h₂ = 366.52 + 29.42 = **395.94 kJ/kg**
